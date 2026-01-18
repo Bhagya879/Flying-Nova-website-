@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Flight - FlyingNova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('assets/images/flight-bg.jpg') center/cover no-repeat fixed;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    /* Overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(11, 114, 133, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(11, 114, 133, 0.9);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    header a:hover { text-decoration: underline; }
+
+    main {
+      max-width: 800px;
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0b7285;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #095a64;
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    form input:focus, form select:focus {
+      border-color: #0b7285;
+      outline: none;
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    button {
+      grid-column: 1 / -1;
+      padding: 15px;
+      background: #0b7285;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #095a64;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      background: rgba(11, 114, 133, 0.9);
+      color: #fff;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    /* Responsive */
+    @media(max-width: 700px) {
+      form { grid-template-columns: 1fr; }
+      main { margin: 50px 20px; padding: 30px 20px; }
+    }
+
+    /* Input Icons (optional, inline SVG) */
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon input {
+      padding-left: 40px;
+    }
+
+    .input-icon svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      fill: #0b7285;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="index.html">FlyingNova</a></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html">Book</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Book Your Flight</h1>
+    <h2>Find your perfect flight and enjoy a seamless journey</h2>
+    <form action="#" method="POST">
+      <div class="input-icon">
+        <label for="from">From:</label>
+        <input type="text" id="from" name="from" placeholder="City or Airport" required>
+        <svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11zM2 20h20v2H2z"/></svg>
+      </div>
+
+      <div class="input-icon">
+        <label for="to">To:</label>
+        <input type="text" id="to" name="to" placeholder="City or Airport" required>
+        <svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11zM2 20h20v2H2z"/></svg>
+      </div>
+
+      <div>
+        <label for="departure">Departure Date:</label>
+        <input type="date" id="departure" name="departure" required>
+      </div>
+
+      <div>
+        <label for="return">Return Date:</label>
+        <input type="date" id="return" name="return">
+      </div>
+
+      <div>
+        <label for="passengers">Passengers:</label>
+        <input type="number" id="passengers" name="passengers" min="1" value="1" required>
+      </div>
+
+      <div>
+        <label for="class">Class:</label>
+        <select id="class" name="class">
+          <option value="economy">Economy</option>
+          <option value="business">Business</option>
+          <option value="first">First Class</option>
+        </select>
+      </div>
+
+      <button type="submit" class="full-width">Book Now</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 FlyingNova. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const departureInput = document.getElementById('departure');
+    const returnInput = document.getElementById('return');
+
+    departureInput.addEventListener('change', () => {
+      if (returnInput.value && returnInput.value < departureInput.value) {
+        returnInput.value = departureInput.value;
+      }
+      returnInput.min = departureInput.value;
+    });
+  </script>
+</body>
+</html>

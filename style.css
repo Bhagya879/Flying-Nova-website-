@@ -1,0 +1,137 @@
+/* Basic reset and variables */
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#0b7285;
+  --text:#0f172a;
+  --muted:#64748b;
+  --radius:14px;
+  --container-width:1100px;
+  font-synthesis: none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+}
+
+/* Container */
+.container{
+  max-width:var(--container-width);
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* Header */
+.site-header{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(15,23,42,0.04);
+}
+.site-header .container{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  padding:12px 16px;
+}
+.logo{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--accent);
+  text-decoration:none;
+}
+.nav{margin-left:auto; display:flex; gap:12px}
+.nav a{color:var(--text); text-decoration:none; padding:8px 10px; border-radius:8px}
+.nav a:hover{background:rgba(11,114,133,0.06)}
+
+/* Parallax boxes */
+.parallax-wrap{margin:0; padding:0}
+.parallax-box{
+  min-height:60vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+  transform:translate3d(0,0,0);
+}
+.parallax-box .overlay{
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.25));
+  color: #fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  max-width:900px;
+  box-shadow:0 10px 30px rgba(11,11,13,0.2);
+}
+.parallax-box .overlay.small{background:linear-gradient(180deg, rgba(15,23,42,0.35), rgba(15,23,42,0.35)); transform: translateY(0%)}
+.parallax-box h1{margin:0 0 8px; font-size:clamp(1.6rem, 3vw, 2.8rem)}
+.parallax-box h2{margin:0 0 6px; font-size:clamp(1.2rem, 2.3vw, 1.6rem)}
+.parallax-box p{margin:0 0 14px; opacity:0.95}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  padding:10px 18px;
+  background:var(--accent);
+  color:white;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* Features */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:36px 16px 80px;
+}
+.features article{
+  background:var(--card);
+  border-radius:12px;
+  padding:24px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+
+/* Content pages */
+.content{padding:36px 16px 80px}
+.content h1{margin-top:0}
+
+/* Contact form */
+.contact-form{
+  display:grid;
+  gap:12px;
+  max-width:720px;
+}
+.contact-form label{display:block; font-size:0.95rem; color:var(--muted)}
+.contact-form input, .contact-form textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:white;
+  resize:vertical;
+}
+.note{font-size:0.9rem; color:var(--muted)}
+
+/* Footer */
+.site-footer{background:transparent; padding:20px 0; border-top:1px solid rgba(15,23,42,0.04)}
+.site-footer .container{display:flex; justify-content:space-between; gap:12px; align-items:center}
+
+/* Responsive */
+@media (max-width:720px){
+  .parallax-box{min-height:40vh}
+  .nav{display:none}
+}
